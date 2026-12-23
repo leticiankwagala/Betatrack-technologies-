@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BetaTrack Technologies — Smart Tech, Smarter Security</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof window.tailwind !== 'undefined') {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              paper: '#F9F8F4',
+              paperAlt: '#EFECE4',
+              navy: '#0B2545',
+              forest: '#14532D',
+              forestSoft: '#1D6B3C',
+              inkMuted: '#4A5568',
+              rule: '#DCD7CC',
+            },
+            fontFamily: {
+              display: ['Fredoka', 'system-ui', 'sans-serif'],
+              sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+            },
+          },
+        },
+      };
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      background-color: #F9F8F4;
+      color: #0B2545;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', system-ui, sans-serif;
+    }
+
+    .pill-selected {
+      background-color: #14532D;
+      color: #F9F8F4;
+      border-color: #14532D;
+    }
+
+    .drawer-backdrop {
+      background-color: rgba(11, 37, 69, 0.55);
+      backdrop-filter: blur(4px);
+    }
+
+    .nav-active {
+      color: #14532D;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="bg-paper text-navy min-h-screen flex flex-col">
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-rule">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#/" data-route="/" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-navy flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" class="text-paper" />
+            <circle cx="12" cy="11" r="2.2" class="text-green-400" fill="#4ADE80" stroke="none" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display text-lg font-bold tracking-tight text-navy group-hover:text-forest transition-colors">BETATRACK</div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-forest">Technologies</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-inkMuted" aria-label="Primary">
+        <a href="#/" data-nav="/" class="hover:text-navy transition-colors">Home</a>
+        <a href="#/solutions" data-nav="/solutions" class="hover:text-navy transition-colors">Solutions</a>
+        <a href="#/hardware" data-nav="/hardware" class="hover:text-navy transition-colors">Hardware</a>
+        <a href="#/projects" data-nav="/projects" class="hover:text-navy transition-colors">Projects</a>
+        <a href="#/about" data-nav="/about" class="hover:text-navy transition-colors">About</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#/contact" data-route="/contact" class="hidden sm:inline-flex rounded-full bg-forest text-paper text-sm font-semibold px-5 py-2.5 hover:bg-navy transition-colors">
+          Talk to us
+        </a>
+        <button id="mobile-menu-btn" type="button" class="md:hidden rounded-xl border border-rule p-2 text-navy hover:bg-paperAlt" aria-label="Toggle Menu" aria-expanded="false">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-rule bg-paper px-4 py-4 space-y-2">
+      <a href="#/" data-nav="/" class="block py-2 px-3 rounded-xl text-sm font-medium text-navy hover:bg-paperAlt">Home</a>
+      <a href="#/solutions" data-nav="/solutions" class="block py-2 px-3 rounded-xl text-sm font-medium text-navy hover:bg-paperAlt">Solutions</a>
+      <a href="#/hardware" data-nav="/hardware" class="block py-2 px-3 rounded-xl text-sm font-medium text-navy hover:bg-paperAlt">Hardware Catalog</a>
+      <a href="#/projects" data-nav="/projects" class="block py-2 px-3 rounded-xl text-sm font-medium text-navy hover:bg-paperAlt">Projects &amp; Proof</a>
+      <a href="#/about" data-nav="/about" class="block py-2 px-3 rounded-xl text-sm font-medium text-navy hover:bg-paperAlt">About &amp; Team</a>
+      <a href="#/contact" data-route="/contact" class="block mt-2 text-center rounded-full bg-forest text-paper text-sm font-semibold px-5 py-2.5">Talk to us</a>
+    </div>
+  </header>
+
+  <!-- Breadcrumb Bar -->
+  <div id="breadcrumb-bar" class="hidden bg-paperAlt/60 border-b border-rule">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 text-xs font-medium text-inkMuted flex items-center gap-2">
+      <a href="#/" data-route="/" class="hover:text-navy">Home</a>
+      <span>/</span>
+      <span id="breadcrumb-current" class="text-navy font-semibold"></span>
+    </div>
+  </div>
+
+  <!-- Main Dynamic Route Outlet -->
+  <main id="app" class="flex-1"></main>
+
+  <!-- Global Footer -->
+  <footer class="border-t border-rule bg-navy text-paper mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="space-y-3">
+        <div class="font-display text-xl font-bold">BETATRACK TECHNOLOGIES</div>
+        <p class="text-sm text-paper/75 leading-relaxed">
+          Smart Tech, Smarter Security. Fleet tracking, ColorVu &amp; solar 4G CCTV, access control, electric fencing, and custom metal fabrication in Kampala, Uganda.
+        </p>
+      </div>
+      <div class="space-y-2.5 text-sm">
+        <div class="text-xs font-bold uppercase tracking-[0.16em] text-green-300">Explore</div>
+        <ul class="space-y-1.5 text-paper/80">
+          <li><a href="#/" data-route="/" class="hover:text-paper">Home</a></li>
+          <li><a href="#/solutions" data-route="/solutions" class="hover:text-paper">Solutions</a></li>
+          <li><a href="#/hardware" data-route="/hardware" class="hover:text-paper">Hardware Catalog</a></li>
+          <li><a href="#/projects" data-route="/projects" class="hover:text-paper">Projects &amp; Proof</a></li>
+          <li><a href="#/about" data-route="/about" class="hover:text-paper">About &amp; Team</a></li>
+        </ul>
+      </div>
+      <div class="space-y-2.5 text-sm">
+        <div class="text-xs font-bold uppercase tracking-[0.16em] text-green-300">Direct Contact</div>
+        <ul class="space-y-1.5 text-paper/80">
+          <li><a href="tel:+256769904899" class="hover:text-paper">+256 769 904 899</a></li>
+          <li><a href="mailto:admin@betatrack.tech" class="hover:text-paper">admin@betatrack.tech</a></li>
+          <li><a href="https://betatrack.tech" target="_blank" rel="noopener noreferrer" class="hover:text-paper">betatrack.tech</a></li>
+          <li class="text-paper/60 pt-1">Kampala, Uganda</li>
+        </ul>
+      </div>
+      <div class="space-y-3">
+        <div class="text-xs font-bold uppercase tracking-[0.16em] text-green-300">Need a Site Check?</div>
+        <p class="text-sm text-paper/75">Send your location or fleet size for a fast itemized quote.</p>
+        <a href="#/contact" data-route="/contact" class="inline-flex rounded-full bg-forest text-paper text-sm font-semibold px-5 py-2.5 hover:bg-forestSoft transition-colors">
+          Request Quote →
+        </a>
+      </div>
+    </div>
+    <div class="border-t border-paper/10 py-4 text-center text-xs text-paper/50">
+      © 2026 BetaTrack Technologies. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Hardware Spec Drawer -->
+  <div id="spec-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div id="drawer-backdrop" class="drawer-backdrop fixed inset-0"></div>
+    <div class="fixed inset-y-0 right-0 max-w-md w-full bg-paper border-l border-rule shadow-2xl flex flex-col">
+      <div class="p-6 border-b border-rule flex items-start justify-between gap-4">
+        <div>
+          <p id="drawer-category" class="text-xs font-bold uppercase tracking-[0.16em] text-forest"></p>
+          <h2 id="drawer-title" class="font-display text-2xl font-bold text-navy mt-1"></h2>
+        </div>
+        <button type="button" id="drawer-close" class="rounded-full border border-rule px-3.5 py-1.5 text-sm font-semibold text-navy hover:bg-paperAlt shrink-0">
+          Close
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto flex-1 space-y-6">
+        <div id="drawer-media" class="h-48 rounded-2xl overflow-hidden bg-navy"></div>
+        <p id="drawer-summary" class="text-sm text-inkMuted leading-relaxed"></p>
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-navy mb-2">Key Specifications</h3>
+          <ul id="drawer-specs" class="space-y-2 text-sm text-navy"></ul>
+        </div>
+        <div class="bg-paperAlt border border-rule rounded-2xl p-4">
+          <div class="text-xs font-bold uppercase tracking-[0.14em] text-forest mb-1">Recommended Fit</div>
+          <p id="drawer-fit" class="text-sm text-navy"></p>
+        </div>
+      </div>
+      <div class="p-6 border-t border-rule bg-paperAlt/50">
+        <button type="button" id="drawer-quote-btn" class="w-full rounded-full bg-forest text-paper font-semibold py-3.5 hover:bg-navy transition-colors">
+          Request Quote for This Unit →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Detail / Lightbox Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="proj-modal-title">
+    <div id="proj-modal-backdrop" class="drawer-backdrop fixed inset-0"></div>
+    <div class="fixed inset-0 flex items-center justify-center p-4 pointer-events-none">
+      <div class="pointer-events-auto max-w-2xl w-full bg-paper border border-rule rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+        <div id="proj-modal-media" class="relative h-56 sm:h-72 bg-navy overflow-hidden shrink-0"></div>
+        <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p id="proj-modal-sector" class="text-xs font-bold uppercase tracking-[0.16em] text-forest"></p>
+              <h2 id="proj-modal-title" class="font-display text-2xl sm:text-3xl font-bold text-navy mt-1"></h2>
+              <p id="proj-modal-location" class="text-xs text-inkMuted mt-1 font-medium"></p>
+            </div>
+            <button type="button" id="proj-modal-close" class="rounded-full border border-rule px-3.5 py-1.5 text-sm font-semibold text-navy hover:bg-paperAlt shrink-0">
+              Close
+            </button>
+          </div>
+          <p id="proj-modal-summary" class="text-sm sm:text-base text-inkMuted leading-relaxed"></p>
+          <div class="bg-paperAlt border border-rule rounded-2xl p-4">
+            <div class="text-xs font-bold uppercase tracking-[0.14em] text-forest mb-1">Verified Field Outcome</div>
+            <p id="proj-modal-outcome" class="text-sm font-semibold text-navy"></p>
+          </div>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button type="button" id="proj-modal-quote-btn" class="rounded-full bg-forest text-paper text-sm font-semibold px-6 py-3 hover:bg-navy transition-colors">
+              Request Similar Setup →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 rounded-full bg-navy text-paper text-sm font-medium px-5 py-3 shadow-lg opacity-0 translate-y-3 pointer-events-none transition-all duration-200"
+  ></div>
+
+  <script>
+    (function () {
+      function svgDataUri(label, accentColor, bgStart, bgEnd, iconPath) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bgStart}"/>
+              <stop offset="100%" stop-color="${bgEnd}"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="500" fill="url(#g)"/>
+          <g opacity="0.12" stroke="#F9F8F4" stroke-width="1">
+            <line x1="0" y1="100" x2="800" y2="100"/>
+            <line x1="0" y1="200" x2="800" y2="200"/>
+            <line x1="0" y1="300" x2="800" y2="300"/>
+            <line x1="0" y1="400" x2="800" y2="400"/>
+            <line x1="160" y1="0" x2="160" y2="500"/>
+            <line x1="320" y1="0" x2="320" y2="500"/>
+            <line x1="480" y1="0" x2="480" y2="500"/>
+            <line x1="640" y1="0" x2="640" y2="500"/>
+          </g>
+          <circle cx="400" cy="220" r="88" fill="${accentColor}" opacity="0.22"/>
+          <g transform="translate(364,184) scale(3)" fill="none" stroke="#F9F8F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            ${iconPath}
+          </g>
+          <text x="400" y="360" text-anchor="middle" fill="#F9F8F4" font-family="system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="2">${label}</text>
+          <text x="400" y="392" text-anchor="middle" fill="#DCD7CC" font-family="system-ui, sans-serif" font-size="14" letter-spacing="3">BETATRACK TECHNOLOGIES</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      const fallbacks = {
+        hero: svgDataUri('SMART SECURITY & IT', '#14532D', '#0B2545', '#07172C', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'),
+        fleet: svgDataUri('GPS & FLEET TRACKING', '#14532D', '#0B2545', '#123859', '<circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/>'),
+        cctv: svgDataUri('CCTV SURVEILLANCE', '#1D6B3C', '#0B2545', '#14532D', '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>'),
+        access: svgDataUri('ACCESS & GATES', '#14532D', '#102A43', '#0B2545', '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'),
+        solar: svgDataUri('SOLAR & 4G POWER', '#1D6B3C', '#14532D', '#0B2545', '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>'),
+        fabrication: svgDataUri('FABRICATION & FENCING', '#14532D', '#1F2937', '#0B2545', '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'),
+        showroom: svgDataUri('KAMPALA SHOWROOM & OPS', '#14532D', '#0B2545', '#14532D', '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'),
+      };
+
+      function imgWithFallback(src, alt, fallbackKey, extraClasses = 'w-full h-full object-cover') {
+        const fb = fallbacks[fallbackKey] || fallbacks.cctv;
+        return `<img src="${src}" alt="${alt}" loading="lazy" class="${extraClasses}" onerror="this.onerror=null;this.src='${fb}';" />`;
+      }
+
+      const divisions = [
+        {
+          id: 'fleet',
+          title: 'Fleet & GPS Tracking',
+          short: 'Live tracking, geofencing, fuel/route alerts, and immobilization for cars, vans, and commercial fleets.',
+          route: '/solutions',
+          badge: 'Division 01',
+          fallback: 'fleet',
+          image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80',
+          highlights: [
+            'Real-time GPS & GSM position updates with trip playback',
+            'Geofence entry/exit alerts and unauthorized movement notifications',
+            'Route oversight, idling checks, and fuel-risk monitoring',
+            'Remote engine immobilization where supported by vehicle wiring',
+          ],
+          bestFor: 'Personal rides, logistics operators, rentals, NGOs, and corporate fleets',
+        },
+        {
+          id: 'cctv',
+          title: 'CCTV Surveillance',
+          short: 'IP67 domes, ColorVu full-colour night view, dual-lens units, and 3MP pan & tilt cameras.',
+          route: '/hardware',
+          badge: 'Division 02',
+          fallback: 'cctv',
+          image: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1000&q=80',
+          highlights: [
+            'Full-colour low-light imaging with ColorVu optics',
+            'Dual-lens wide + close framing and auto-tracking pan/tilt',
+            'Human and vehicle classification alerts on mobile',
+            'NVR recording, remote viewing, and clean cable routing',
+          ],
+          bestFor: 'Compounds, retail shops, warehouses, schools, and hotels',
+        },
+        {
+          id: 'access',
+          title: 'Access Control & Automated Gates',
+          short: 'Automated sliding/swing gates, boom barriers, and biometric/card entry systems.',
+          route: '/solutions',
+          badge: 'Division 03',
+          fallback: 'access',
+          image: 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1000&q=80',
+          highlights: [
+            'Sliding/swing gate automation and commercial boom barriers',
+            'Biometric, RFID card, keypad, and hospitality door locks',
+            'Visitor logging and peak-hour lane management',
+            'Guard-friendly handover training and fault diagnostics',
+          ],
+          bestFor: 'Gated estates, campuses, office blocks, and industrial gates',
+        },
+        {
+          id: 'fencing',
+          title: 'Electric Fencing & Perimeter Security',
+          short: 'High-voltage perimeter electric fencing, energizers, alarm integration, and breach alerts.',
+          route: '/solutions',
+          badge: 'Division 04',
+          fallback: 'fabrication',
+          image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80',
+          highlights: [
+            'High-voltage perimeter electric fencing with alarm integration',
+            'Tamper-resistant steel brackets, grounding, and weather sealing',
+            'Zone-based breach notifications for guards and owners',
+            'Routine voltage audits and preventive maintenance',
+          ],
+          bestFor: 'Residential compounds, gated estates, farms, and warehouses',
+        },
+        {
+          id: 'solar',
+          title: 'Solar Street Lighting & Metal Fabrication',
+          short: 'Solar + 4G cameras, high-lumen solar street lights, and custom steel poles, brackets, and enclosures.',
+          route: '/solutions',
+          badge: 'Division 05',
+          fallback: 'solar',
+          image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80',
+          highlights: [
+            'Autonomous solar + 4G SIM camera deployments',
+            'High-lumen solar and flood street lighting for compounds & roads',
+            'Heavy-duty camera poles, cantilever brackets, and gate mounts',
+            'Weather-resistant steel enclosures for DVRs, batteries, and energizers',
+          ],
+          bestFor: 'Farms, construction sites, estates, rural roads, and custom commercial sites',
+        },
+      ];
+
+      const hardwareCatalog = [
+        {
+          id: 'v380-camera',
+          name: 'V380 Camera',
+          category: 'Indoor / Smart',
+          serviceKey: 'IP / PTZ CCTV & ColorVu',
+          fallback: 'cctv',
+          image: 'https://images.unsplash.com/photo-1557324232-b8917d3c3dcb?auto=format&fit=crop&w=900&q=80',
+          summary: 'Compact smart camera with human intrusion alerts and two-way audio for direct phone check-ins.',
+          specs: ['Human intrusion detection alerts', 'Two-way audio from your phone', 'Simple Wi-Fi app setup', 'Ideal for homes, shops & offices'],
+          fit: 'Living rooms, receptions, shops, and indoor storage rooms.',
+        },
+        {
+          id: '3mp-pan-tilt',
+          name: '3MP Pan & Tilt Wi-Fi Camera',
+          category: 'Dual-Lens & PTZ',
+          serviceKey: 'IP / PTZ CCTV & ColorVu',
+          fallback: 'cctv',
+          image: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=900&q=80',
+          summary: 'Full-room pan and tilt indoor Wi-Fi camera with AI human detection and auto-tracking.',
+          specs: ['3MP sharp indoor video', 'Pan & tilt wide room sweep', 'AI human detection & auto-tracking', 'Remote live view via mobile app'],
+          fit: 'Indoor hallways, lounges, nursery/living areas, and front desks.',
+        },
+        {
+          id: 'hikvision-hybrid-dome',
+          name: 'Hikvision Smart Hybrid Light Dome',
+          category: 'IP & Dome CCTV',
+          serviceKey: 'IP / PTZ CCTV & ColorVu',
+          fallback: 'cctv',
+          image: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=900&q=80',
+          summary: 'Outdoor IP67 weatherproof dome with smart hybrid illumination, built-in mic, and person/vehicle detection.',
+          specs: ['IP67 weatherproof dome enclosure', 'Smart Hybrid Light (IR + warm fill)', 'Built-in microphone & audio capture', 'Person & vehicle detection analytics'],
+          fit: 'Commercial corridors, entrances, schools, and hospitality exteriors.',
+        },
+        {
+          id: 'hikvision-colorvu-3g',
+          name: 'Hikvision ColorVu 3G Camera',
+          category: 'Night Vision',
+          serviceKey: 'IP / PTZ CCTV & ColorVu',
+          fallback: 'cctv',
+          image: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=80',
+          summary: 'Full-colour night surveillance engineered so clothing, vehicle colours, and movement stay legible after dark.',
+          specs: ['24/7 full-colour low-light imaging', 'Person & vehicle target classification', 'Crisp detail in dark compounds', 'Integrates with structured NVR setups'],
+          fit: 'Parking bays, loading zones, gates, and low-light perimeters.',
+        },
+        {
+          id: 'aov-4lens-solar',
+          name: 'AOV 4-Lens AI Solar Camera',
+          category: 'Solar & 4G',
+          serviceKey: 'Solar & 4G Cameras',
+          fallback: 'solar',
+          image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80',
+          summary: 'Multi-angle 4-lens solar surveillance designed to cover wide compound perimeters from a single mounting point.',
+          specs: ['4-lens multi-angle compound coverage', 'Solar-assisted continuous operation', '4G mobile viewing & AI alerts', 'Reduced wiring for big yards'],
+          fit: 'Large compounds, warehouses, yards, and estates.',
+        },
+        {
+          id: 'wistino-solar-4g',
+          name: 'Wistino Solar Wi-Fi/4G Camera',
+          category: 'Solar & 4G',
+          serviceKey: 'Solar & 4G Cameras',
+          fallback: 'solar',
+          image: 'https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=80',
+          summary: 'Off-grid outdoor camera powered by solar with 4G SIM connectivity for plots, farms, and compounds.',
+          specs: ['Solar panel + rechargeable battery pack', '4G SIM data & Wi-Fi support', 'No mains wiring required', 'Remote phone live view & alerts'],
+          fit: 'Remote plots, farms, new builds, and backup perimeter points.',
+        },
+        {
+          id: 'wistino-dual-lens',
+          name: 'Wistino Dual-Lens Camera',
+          category: 'Dual-Lens & PTZ',
+          serviceKey: 'IP / PTZ CCTV & ColorVu',
+          fallback: 'cctv',
+          image: 'https://images.unsplash.com/photo-1551808525-51a94da548ce?auto=format&fit=crop&w=900&q=80',
+          summary: 'Dual-optic surveillance that pairs a wide compound view with a zoomed detail lens on one mobile screen.',
+          specs: ['Dual-lens split preview on phone', 'Wide area + close detail coverage', 'Motion alerts & two-way monitoring', 'Suitable for gates and driveways'],
+          fit: 'Driveways, gates, forecourts, and residential compounds.',
+        },
+        {
+          id: 'gps-trackers',
+          name: 'GPS Trackers',
+          category: 'GPS Trackers',
+          serviceKey: 'GPS Car & Fleet Tracking',
+          fallback: 'fleet',
+          image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=80',
+          summary: 'Hardwired vehicle and fleet telemetry units for live tracking, geofencing, trip logs, and anti-theft response.',
+          specs: ['Real-time GPS/GSM location stream', 'Geofence & ignition alerts', 'Historical route & stop reports', 'Remote engine cut-off option'],
+          fit: 'Private cars, boda/taxi fleets, delivery trucks, and rentals.',
+        },
+        {
+          id: 'boom-barriers',
+          name: 'Boom Barriers',
+          category: 'Access & Fencing',
+          serviceKey: 'Access Control & Gates',
+          fallback: 'access',
+          image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=900&q=80',
+          summary: 'Heavy-duty commercial boom barriers built for peak-hour traffic control at estates, offices, schools, and parking lots.',
+          specs: ['Fast smooth arm actuation', 'RFID, keypad & remote integration', 'Safety loop & photocell support', 'Weather-sealed motor cabinet'],
+          fit: 'Gated estates, office blocks, hospitals, and commercial parking.',
+        },
+        {
+          id: 'electric-fence-energizers',
+          name: 'Electric Fence Energizers',
+          category: 'Access & Fencing',
+          serviceKey: 'Electric Fencing & Alarms',
+          fallback: 'fabrication',
+          image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',
+          summary: 'High-voltage perimeter energizers with tamper detection, backup battery support, and instant alarm siren triggers.',
+          specs: ['High-voltage pulse output', 'Battery backup for power outages', 'Cut-wire & short-circuit alarms', 'Integrates with guard sirens & strobe'],
+          fit: 'Perimeter walls across homes, estates, depots, and schools.',
+        },
+      ];
+
+      const projects = [
+        {
+          id: 'kololo-compound',
+          sector: 'CCTV',
+          title: 'Kololo Compound — ColorVu & Dual-Lens Perimeter',
+          location: 'Kololo, Kampala',
+          fallback: 'cctv',
+          image: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1000&q=80',
+          summary: 'Paired ColorVu perimeter cameras with a dual-lens gate monitor and weather-sealed junction boxes along the boundary wall.',
+          outcome: 'Zero blind spots across main gate and garden; instant mobile alerts.',
+        },
+        {
+          id: 'kampala-fleet',
+          sector: 'Fleet Tracking',
+          title: 'Delivery Fleet — 18-Vehicle GPS & Geofence Rollout',
+          location: 'Industrial Area & Mukono',
+          fallback: 'fleet',
+          image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80',
+          summary: 'Installed hardwired GPS trackers with depot geofences, after-hours movement alerts, and driver handover briefings.',
+          outcome: 'Faster dispatch verification and tighter route accountability.',
+        },
+        {
+          id: 'estate-barrier',
+          sector: 'Fencing & Gates',
+          title: 'Gated Estate — Boom Barrier & Electric Fence',
+          location: 'Ntinda / Naguru Corridor',
+          fallback: 'access',
+          image: 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1000&q=80',
+          summary: 'Automated entry lane with boom barrier, credentialed access, high-voltage electric fencing, and siren integration.',
+          outcome: 'Predictable peak-hour traffic flow and logged visitor entry.',
+        },
+        {
+          id: 'wakiso-solar',
+          sector: 'Solar & 4G',
+          title: 'Off-Grid Plot — Solar Street Lights & 4G Cameras',
+          location: 'Wakiso District',
+          fallback: 'solar',
+          image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80',
+          summary: 'Deployed Wistino Solar + 4G cameras alongside pole-mounted solar flood lights where grid extension was not yet active.',
+          outcome: 'Continuous night visibility without waiting for mains power.',
+        },
+        {
+          id: 'custom-poles',
+          sector: 'Fabrication',
+          title: 'Warehouse Yard — Custom Steel Poles & Lockboxes',
+          location: 'Namanve Business Park',
+          fallback: 'fabrication',
+          image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80',
+          summary: 'Fabricated heavy-duty cantilever camera poles, weatherproof energizer cabinets, and neat steel conduit runs.',
+          outcome: 'Tamper-resistant hardware built to endure heavy Kampala weather.',
+        },
+        {
+          id: 'qa-checklist',
+          sector: 'CCTV',
+          title: 'Showroom & Field QA Handover Standard',
+          location: 'BetaTrack Field Standard',
+          fallback: 'showroom',
+          image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80',
+          summary: 'Every install passes bench testing, lens angle calibration, weatherproof sealing, cable labeling, and client app training.',
+          outcome: 'Fewer callbacks and clear warranty documentation.',
+        },
+      ];
+
+      const team = [
+        { name: 'Jonathan Naziri', initials: 'JN', role: 'Chief Executive Officer (CEO)', focus: 'Company vision, strategic partnerships, and service standards.' },
+        { name: 'Mwanza Oscar', initials: 'MO', role: 'Operations Lead', focus: 'Dispatch coordination, site-check scheduling, and QA workflows.' },
+        { name: 'Namutebi Mensi', initials: 'NM', role: 'Sales Lead', focus: 'Client consultations, proposals, and commercial accounts.' },
+        { name: 'Luti Tibita', initials: 'LT', role: 'Sales Lead', focus: 'Fleet inquiries, residential packages, and quote follow-ups.' },
+        { name: 'Kamanyire Ovid', initials: 'KO', role: 'Technical Lead', focus: 'System engineering, commissioning, fabrication, and escalation support.' },
+      ];
+
+      const state = {
+        hardwareCategory: 'All',
+        projectSector: 'All',
+        quote: {
+          name: '',
+          phone: '',
+          location: '',
+          service: 'IP / PTZ CCTV & ColorVu',
+          notes: '',
+        },
+      };
+
+      const routeTitles = {
+        '/': 'Home',
+        '/solutions': 'Solutions',
+        '/hardware': 'Hardware Catalog',
+        '/projects': 'Projects & Field Proof',
+        '/about': 'About & Team',
+        '/contact': 'Quote & Contact',
+      };
+
+      function getCurrentRoute() {
+        const raw = window.location.hash.replace(/^#/, '') || '/';
+        return routeTitles[raw] ? raw : '/';
+      }
+
+      function navigateTo(route) {
+        window.location.hash = '#' + route;
+        document.getElementById('mobile-menu').classList.add('hidden');
+        document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      function openSpecDrawer(unitId) {
+        const item = hardwareCatalog.find((h) => h.id === unitId);
+        if (!item) return;
+        document.getElementById('drawer-category').textContent = item.category;
+        document.getElementById('drawer-title').textContent = item.name;
+        document.getElementById('drawer-media').innerHTML = imgWithFallback(item.image, item.name, item.fallback);
+        document.getElementById('drawer-summary').textContent = item.summary;
+        document.getElementById('drawer-specs').innerHTML = item.specs
+          .map((s) => `<li class="flex items-start gap-2"><span class="text-forest font-bold">•</span><span>${s}</span></li>`)
+          .join('');
+        document.getElementById('drawer-fit').textContent = item.fit;
+        document.getElementById('drawer-quote-btn').onclick = () => {
+          state.quote.service = item.serviceKey;
+          state.quote.notes = `Requesting a quote for: ${item.name}`;
+          closeSpecDrawer();
+          navigateTo('/contact');
+          showToast(`Pre-selected ${item.name}`);
+        };
+        document.getElementById('spec-drawer').classList.remove('hidden');
+      }
+
+      function closeSpecDrawer() {
+        document.getElementById('spec-drawer').classList.add('hidden');
+      }
+
+      function openProjectModal(projId) {
+        const p = projects.find((item) => item.id === projId);
+        if (!p) return;
+        document.getElementById('proj-modal-media').innerHTML =
+          imgWithFallback(p.image, p.title, p.fallback, 'w-full h-full object-cover') +
+          `<div class="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent"></div>`;
+        document.getElementById('proj-modal-sector').textContent = p.sector;
+        document.getElementById('proj-modal-title').textContent = p.title;
+        document.getElementById('proj-modal-location').textContent = p.location;
+        document.getElementById('proj-modal-summary').textContent = p.summary;
+        document.getElementById('proj-modal-outcome').textContent = p.outcome;
+        document.getElementById('proj-modal-quote-btn').onclick = () => {
+          state.quote.notes = `Interested in a similar setup to: ${p.title}`;
+          closeProjectModal();
+          navigateTo('/contact');
+          showToast('Pre-filled project reference on Quote page');
+        };
+        document.getElementById('project-modal').classList.remove('hidden');
+      }
+
+      function closeProjectModal() {
+        document.getElementById('project-modal').classList.add('hidden');
+      }
+
+      function renderHomePage() {
+        return `
+          <section class="relative overflow-hidden bg-navy text-paper">
+            <div class="absolute inset-0 z-0">
+              ${imgWithFallback(
+                'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1800&q=80',
+                'Modern commercial property protected by CCTV surveillance and IT security',
+                'hero',
+                'w-full h-full object-cover object-center opacity-55'
+              )}
+              <div class="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/85 to-forest/65"></div>
+            </div>
+
+            <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                  <div class="inline-flex items-center gap-2 rounded-full bg-paper/10 backdrop-blur-sm border border-paper/20 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-paper">
+                    <span class="w-2 h-2 rounded-full bg-green-400"></span>
+                    Kampala, Uganda · Security &amp; IT Engineering
+                  </div>
+                  <h1 class="font-display text-4xl sm:text-6xl font-bold text-paper leading-[1.05]">
+                    Smart Tech, Smarter Security — Secure Your Home and Ride
+                  </h1>
+                  <p class="text-base sm:text-xl text-paper/85 leading-relaxed max-w-2xl">
+                    Live GPS fleet tracking, ColorVu &amp; solar 4G CCTV, automated gates, high-voltage electric fencing, solar street lighting, and custom metal fabrication.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#/contact" data-route="/contact" class="rounded-full bg-forest text-paper font-semibold px-7 py-3.5 hover:bg-forestSoft shadow-lg transition-colors">
+                      Talk to us
+                    </a>
+                    <a href="#/hardware" data-route="/hardware" class="rounded-full border border-paper/40 bg-paper/10 backdrop-blur-sm text-paper font-semibold px-6 py-3.5 hover:bg-paper hover:text-navy transition-colors">
+                      Explore Hardware Catalog
+                    </a>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-3 bg-navy/60 backdrop-blur-md border border-paper/15 rounded-3xl p-6">
+                  <p class="text-xs font-bold uppercase tracking-[0.16em] text-paper/70">All 5 Core Divisions</p>
+                  <div class="divide-y divide-paper/15">
+                    ${divisions
+                      .map(
+                        (d, idx) => `
+                      <a href="#${d.route}" data-route="${d.route}" class="py-3 flex items-center justify-between gap-4 group">
+                        <div>
+                          <div class="text-[11px] font-bold uppercase tracking-wider text-green-300">0${idx + 1} · ${d.badge}</div>
+                          <div class="font-display text-lg font-semibold text-paper group-hover:text-green-200 transition-colors">${d.title}</div>
+                        </div>
+                        <span class="text-paper/80 group-hover:translate-x-1 transition-transform">→</span>
+                      </a>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="border-b border-rule bg-paperAlt/70 py-8">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <span class="text-xs font-bold uppercase tracking-[0.18em] text-forest shrink-0">Sectors We Serve</span>
+              <div class="flex flex-wrap gap-x-6 gap-y-2 font-display text-lg font-semibold text-navy">
+                <span>Estates</span><span class="text-rule">/</span>
+                <span>Fleets</span><span class="text-rule">/</span>
+                <span>Schools</span><span class="text-rule">/</span>
+                <span>Retail</span><span class="text-rule">/</span>
+                <span>Farms</span><span class="text-rule">/</span>
+                <span>Warehouses</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.18em] text-forest">What We Build</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy mt-1">Five Integrated Security Pillars</h2>
+              </div>
+              <a href="#/solutions" data-route="/solutions" class="text-sm font-semibold text-forest hover:text-navy underline underline-offset-4">
+                Compare all solutions →
+              </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${divisions
+                .map(
+                  (d) => `
+                <a href="#${d.route}" data-route="${d.route}" class="group rounded-2xl overflow-hidden border border-rule bg-paperAlt/60 hover:border-forest transition-all flex flex-col">
+                  <div class="relative h-44 bg-navy overflow-hidden">
+                    ${imgWithFallback(d.image, d.title, d.fallback, 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300')}
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/20 to-transparent"></div>
+                    <span class="absolute top-3 left-3 rounded-full bg-paper/90 text-navy text-[10px] font-bold uppercase tracking-wider px-3 py-1">${d.badge}</span>
+                  </div>
+                  <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                    <div>
+                      <h3 class="font-display text-xl font-bold text-navy group-hover:text-forest transition-colors">${d.title}</h3>
+                      <p class="text-xs sm:text-sm text-inkMuted mt-1.5 leading-relaxed">${d.short}</p>
+                    </div>
+                    <span class="text-xs font-bold text-forest">Explore division →</span>
+                  </div>
+                </a>
+              `
+                )
+                .join('')}
+            </div>
+          </section>
+
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.18em] text-forest">Featured Hardware</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy mt-1">Cameras &amp; Trackers Ready to Deploy</h2>
+              </div>
+              <a href="#/hardware" data-route="/hardware" class="text-sm font-semibold text-forest hover:text-navy underline underline-offset-4">
+                View all ${hardwareCatalog.length} units →
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${hardwareCatalog
+                .slice(0, 3)
+                .map(
+                  (item) => `
+                <article class="rounded-2xl overflow-hidden border border-rule bg-paperAlt/50 flex flex-col">
+                  <div class="relative h-48 bg-navy overflow-hidden">
+                    ${imgWithFallback(item.image, item.name, item.fallback, 'w-full h-full object-cover')}
+                    <span class="absolute top-3 left-3 rounded-full bg-forest text-paper text-[10px] font-bold uppercase tracking-wider px-3 py-1">${item.category}</span>
+                  </div>
+                  <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                    <div class="space-y-1.5">
+                      <h3 class="font-display text-xl font-bold text-navy">${item.name}</h3>
+                      <p class="text-sm text-inkMuted leading-relaxed">${item.summary}</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm font-semibold pt-2 border-t border-rule/70">
+                      <button type="button" data-open-spec="${item.id}" class="text-navy hover:text-forest underline underline-offset-4">Specs</button>
+                      <button type="button" data-quote-unit="${item.id}" class="text-forest hover:text-navy">Request Quote →</button>
+                    </div>
+                  </div>
+                </article>
+              `
+                )
+                .join('')}
+            </div>
+          </section>
+
+          <section class="border-t border-rule bg-navy text-paper py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-8 space-y-2">
+                <p class="text-xs font-bold uppercase tracking-[0.18em] text-paper/70">24/7 Support Promise</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold">Real technicians after handover, not just on install day.</h2>
+                <p class="text-paper/80 text-sm sm:text-base max-w-2xl">
+                  Preventive checks, warranty coverage, clean fabrication, and direct escalation via +256 769 904 899 or admin@betatrack.tech.
+                </p>
+              </div>
+              <div class="lg:col-span-4 lg:text-right">
+                <a href="#/contact" data-route="/contact" class="inline-flex rounded-full bg-paper text-navy font-semibold px-7 py-3.5 hover:bg-paperAlt transition-colors">
+                  Book Site Check or Quote
+                </a>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderSolutionsPage() {
+        return `
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-16">
+            <div class="max-w-3xl space-y-3">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-forest">All 5 Divisions</p>
+              <h1 class="font-display text-4xl sm:text-6xl font-bold text-navy">Engineering &amp; Security Solutions</h1>
+              <p class="text-lg text-inkMuted leading-relaxed">
+                Every division can be deployed standalone or integrated into a single compound, school, hotel, or fleet rollout.
+              </p>
+            </div>
+
+            <div class="space-y-12">
+              ${divisions
+                .map(
+                  (d, i) => `
+                <article class="border border-rule rounded-3xl overflow-hidden bg-paperAlt/40 grid grid-cols-1 lg:grid-cols-12">
+                  <div class="lg:col-span-5 relative min-h-[240px] bg-navy overflow-hidden">
+                    ${imgWithFallback(d.image, d.title, d.fallback, 'w-full h-full object-cover')}
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent"></div>
+                    <span class="absolute top-4 left-4 rounded-full bg-paper text-navy text-xs font-bold uppercase tracking-wider px-3.5 py-1">0${i + 1} · ${d.badge}</span>
+                  </div>
+                  <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                    <div class="space-y-2.5">
+                      <h2 class="font-display text-3xl font-bold text-navy">${d.title}</h2>
+                      <p class="text-sm sm:text-base text-inkMuted leading-relaxed">${d.short}</p>
+                      <p class="text-xs text-navy/80 pt-1"><strong>Best for:</strong> ${d.bestFor}</p>
+                    </div>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-navy">
+                      ${d.highlights.map((h) => `<li class="bg-paper rounded-xl p-3.5 border border-rule/80">${h}</li>`).join('')}
+                    </ul>
+                    <div class="flex flex-wrap gap-4 text-sm font-semibold">
+                      <a href="#/hardware" data-route="/hardware" class="text-navy hover:text-forest underline underline-offset-4">Inspect Hardware</a>
+                      <a href="#/contact" data-route="/contact" class="text-forest hover:text-navy">Request Division Quote →</a>
+                    </div>
+                  </div>
+                </article>
+              `
+                )
+                .join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderHardwarePage() {
+        const categories = ['All', 'Solar & 4G', 'Dual-Lens & PTZ', 'IP & Dome CCTV', 'Night Vision', 'Indoor / Smart', 'GPS Trackers', 'Access & Fencing'];
+        const filtered =
+          state.hardwareCategory === 'All'
+            ? hardwareCatalog
+            : hardwareCatalog.filter((h) => h.category === state.hardwareCategory);
+
+        return `
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-10">
+            <div class="max-w-3xl space-y-3">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-forest">Showroom &amp; Field Units</p>
+              <h1 class="font-display text-4xl sm:text-6xl font-bold text-navy">Hardware Catalog</h1>
+              <p class="text-lg text-inkMuted">
+                Open any unit’s spec drawer to inspect features, or click <strong>Request Quote for This Unit</strong> to pre-fill the Quote page.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pb-6 border-b border-rule">
+              ${categories
+                .map(
+                  (cat) => `
+                <button
+                  type="button"
+                  data-hw-filter="${cat}"
+                  class="rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                    state.hardwareCategory === cat
+                      ? 'pill-selected'
+                      : 'border-rule text-navy hover:bg-paperAlt'
+                  }"
+                >
+                  ${cat}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${filtered
+                .map(
+                  (item) => `
+                <article class="rounded-2xl overflow-hidden border border-rule bg-paperAlt/50 flex flex-col justify-between">
+                  <div>
+                    <div class="relative h-48 bg-navy overflow-hidden">
+                      ${imgWithFallback(item.image, item.name, item.fallback, 'w-full h-full object-cover')}
+                      <span class="absolute top-3 left-3 rounded-full bg-paper/95 text-navy text-[10px] font-bold uppercase tracking-wider px-3 py-1">${item.category}</span>
+                    </div>
+                    <div class="p-5 space-y-2">
+                      <h2 class="font-display text-2xl font-bold text-navy">${item.name}</h2>
+                      <p class="text-sm text-inkMuted leading-relaxed">${item.summary}</p>
+                      <ul class="pt-2 space-y-1 text-xs text-navy/90">
+                        ${item.specs.slice(0, 3).map((s) => `<li>· ${s}</li>`).join('')}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="px-5 pb-5 pt-2 flex flex-wrap items-center gap-3">
+                    <button type="button" data-open-spec="${item.id}" class="rounded-full border border-navy px-4 py-2 text-xs font-semibold text-navy hover:bg-paperAlt">
+                      Spec Drawer
+                    </button>
+                    <button type="button" data-quote-unit="${item.id}" class="rounded-full bg-forest px-4 py-2 text-xs font-semibold text-paper hover:bg-navy transition-colors">
+                      Request Quote for This Unit
+                    </button>
+                  </div>
+                </article>
+              `
+                )
+                .join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderProjectsPage() {
+        const sectors = ['All', 'CCTV', 'Solar & 4G', 'Fleet Tracking', 'Fencing & Gates', 'Fabrication'];
+        const filtered =
+          state.projectSector === 'All'
+            ? projects
+            : projects.filter((p) => p.sector === state.projectSector);
+
+        return `
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-10">
+            <div class="max-w-3xl space-y-3">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-forest">Case Studies &amp; QA</p>
+              <h1 class="font-display text-4xl sm:text-6xl font-bold text-navy">Projects &amp; Field Proof</h1>
+              <p class="text-lg text-inkMuted">
+                Browse our visual installation gallery—click any card to open the full project detail lightbox.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pb-6 border-b border-rule">
+              ${sectors
+                .map(
+                  (sec) => `
+                <button
+                  type="button"
+                  data-proj-filter="${sec}"
+                  class="rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                    state.projectSector === sec
+                      ? 'pill-selected'
+                      : 'border-rule text-navy hover:bg-paperAlt'
+                  }"
+                >
+                  ${sec}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${filtered
+                .map(
+                  (p) => `
+                <article class="group rounded-2xl overflow-hidden border border-rule bg-paperAlt/50 flex flex-col justify-between">
+                  <div>
+                    <button type="button" data-open-project="${p.id}" class="relative h-52 w-full bg-navy overflow-hidden block text-left">
+                      ${imgWithFallback(p.image, p.title, p.fallback, 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300')}
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent"></div>
+                      <span class="absolute top-3 left-3 rounded-full bg-forest text-paper text-[10px] font-bold uppercase tracking-wider px-3 py-1">${p.sector}</span>
+                      <span class="absolute bottom-3 left-3 text-xs font-medium text-paper/90">${p.location}</span>
+                    </button>
+                    <div class="p-5 space-y-2">
+                      <h2 class="font-display text-xl font-bold text-navy">${p.title}</h2>
+                      <p class="text-sm text-inkMuted leading-relaxed">${p.summary}</p>
+                    </div>
+                  </div>
+                  <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-rule/70">
+                    <span class="text-xs font-semibold text-navy">Click for details</span>
+                    <button type="button" data-open-project="${p.id}" class="text-xs font-bold text-forest hover:text-navy">Open Gallery →</button>
+                  </div>
+                </article>
+              `
+                )
+                .join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAboutPage() {
+        return `
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-16">
+            <div class="relative rounded-3xl overflow-hidden bg-navy text-paper min-h-[260px] flex items-end">
+              ${imgWithFallback(
+                'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80',
+                'BetaTrack Technologies Kampala showroom and operations center',
+                'showroom',
+                'w-full h-full object-cover absolute inset-0 opacity-45'
+              )}
+              <div class="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 to-transparent"></div>
+              <div class="relative z-10 p-8 sm:p-10 max-w-3xl space-y-2">
+                <p class="text-xs font-bold uppercase tracking-[0.18em] text-green-300">Kampala Showroom &amp; Field Operations</p>
+                <h1 class="font-display text-4xl sm:text-5xl font-bold">About BetaTrack Technologies</h1>
+                <p class="text-paper/85 text-sm sm:text-base">
+                  Honest hardware recommendations, neat fabrication, and dependable after-sales support across Uganda.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div class="lg:col-span-7 space-y-4">
+                <p class="text-lg text-inkMuted leading-relaxed">
+                  We help homeowners, gated estates, fleet operators, schools, hotels, and NGOs protect what matters with field-tested security technology and dedicated technical teams.
+                </p>
+              </div>
+              <div class="lg:col-span-5 bg-paperAlt border border-rule rounded-2xl p-6 space-y-3">
+                <h2 class="font-display text-xl font-bold text-navy">Site-Check Workflow</h2>
+                <ol class="text-sm text-inkMuted space-y-2 list-decimal list-inside">
+                  <li>Quick discovery &amp; qualification on WhatsApp or call</li>
+                  <li>On-site survey for angles, power, and pole/gate fit</li>
+                  <li>Itemized quote with hardware &amp; fabrication scope</li>
+                  <li>Installation, QA check, handover training &amp; 24/7 SLA</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="space-y-6 border-t border-rule pt-12">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.18em] text-forest">Leadership &amp; Team</p>
+                <h2 class="font-display text-3xl font-bold text-navy mt-1">People Behind Every Install</h2>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${team
+                  .map(
+                    (m) => `
+                  <article class="rounded-2xl border border-rule bg-paperAlt/60 p-6 flex items-start gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-navy to-forest text-paper font-display text-xl font-bold flex items-center justify-center shrink-0 shadow-sm">
+                      ${m.initials}
+                    </div>
+                    <div class="space-y-1">
+                      <h3 class="font-display text-xl font-bold text-navy">${m.name}</h3>
+                      <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-forest">${m.role}</p>
+                      <p class="text-sm text-inkMuted leading-relaxed pt-1">${m.focus}</p>
+                    </div>
+                  </article>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderContactPage() {
+        const services = [
+          'IP / PTZ CCTV & ColorVu',
+          'Solar & 4G Cameras',
+          'GPS Car & Fleet Tracking',
+          'Access Control & Gates',
+          'Electric Fencing & Alarms',
+          'Solar Street Lighting & Fabrication',
+        ];
+        return `
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+              <div class="lg:col-span-5 space-y-6">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-[0.18em] text-forest">Fast Response</p>
+                  <h1 class="font-display text-4xl sm:text-5xl font-bold text-navy mt-1">Talk to Us</h1>
+                  <p class="text-base text-inkMuted mt-3 leading-relaxed">
+                    Tell us your location, property or fleet size, and what you want protected. We reply directly on WhatsApp or email with an itemized quote.
+                  </p>
+                </div>
+                <div class="space-y-4 border-t border-rule pt-6 text-sm">
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-forest">Phone / WhatsApp</div>
+                    <a href="tel:+256769904899" class="font-display text-2xl font-bold text-navy hover:text-forest">+256 769 904 899</a>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-forest">Email</div>
+                    <a href="mailto:admin@betatrack.tech" class="font-semibold text-navy hover:text-forest">admin@betatrack.tech</a>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-forest">Website</div>
+                    <a href="https://betatrack.tech" target="_blank" rel="noopener noreferrer" class="font-semibold text-navy hover:text-forest">betatrack.tech</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 bg-paperAlt border border-rule rounded-3xl p-6 sm:p-8 space-y-6">
+                <h2 class="font-display text-2xl font-bold text-navy">Quick Quote &amp; Site-Check Builder</h2>
+                <form id="quote-form" class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="q-name" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">Your Name</label>
+                      <input id="q-name" type="text" value="${state.quote.name}" placeholder="e.g., Sarah K." class="w-full rounded-xl border border-rule bg-paper px-4 py-3 text-sm text-navy focus:outline-none focus:border-forest" />
+                    </div>
+                    <div>
+                      <label for="q-phone" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">Phone / WhatsApp</label>
+                      <input id="q-phone" type="tel" value="${state.quote.phone}" placeholder="+256 7..." class="w-full rounded-xl border border-rule bg-paper px-4 py-3 text-sm text-navy focus:outline-none focus:border-forest" />
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="q-location" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">Location / District</label>
+                      <input id="q-location" type="text" value="${state.quote.location}" placeholder="e.g., Ntinda, Kampala" class="w-full rounded-xl border border-rule bg-paper px-4 py-3 text-sm text-navy focus:outline-none focus:border-forest" />
+                    </div>
+                    <div>
+                      <label for="q-service" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">Primary Service</label>
+                      <select id="q-service" class="w-full rounded-xl border border-rule bg-paper px-4 py-3 text-sm text-navy focus:outline-none focus:border-forest">
+                        ${services.map((s) => `<option value="${s}" ${state.quote.service === s ? 'selected' : ''}>${s}</option>`).join('')}
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="q-notes" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">Project Details / Unit Requested</label>
+                    <textarea id="q-notes" rows="4" placeholder="Tell us number of cameras, vehicles, gate width, or site conditions..." class="w-full rounded-xl border border-rule bg-paper px-4 py-3 text-sm text-navy focus:outline-none focus:border-forest">${state.quote.notes}</textarea>
+                  </div>
+                  <div class="flex flex-wrap gap-3 pt-2">
+                    <button type="button" id="send-wa-btn" class="flex-1 min-w-[200px] rounded-full bg-forest text-paper font-semibold py-3.5 px-6 hover:bg-navy transition-colors">
+                      Send via WhatsApp →
+                    </button>
+                    <button type="button" id="send-email-btn" class="rounded-full border border-navy text-navy font-semibold py-3.5 px-6 hover:bg-paper transition-colors">
+                      Send via Email
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderApp() {
+        const route = getCurrentRoute();
+        const app = document.getElementById('app');
+
+        document.querySelectorAll('[data-nav]').forEach((el) => {
+          const target = el.getAttribute('data-nav');
+          el.classList.toggle('nav-active', target === route);
+        });
+
+        const bcBar = document.getElementById('breadcrumb-bar');
+        const bcCur = document.getElementById('breadcrumb-current');
+        if (route === '/') {
+          bcBar.classList.add('hidden');
+        } else {
+          bcBar.classList.remove('hidden');
+          bcCur.textContent = routeTitles[route] || '';
+        }
+
+        switch (route) {
+          case '/solutions':
+            app.innerHTML = renderSolutionsPage();
+            break;
+          case '/hardware':
+            app.innerHTML = renderHardwarePage();
+            break;
+          case '/projects':
+            app.innerHTML = renderProjectsPage();
+            break;
+          case '/about':
+            app.innerHTML = renderAboutPage();
+            break;
+          case '/contact':
+            app.innerHTML = renderContactPage();
+            break;
+          default:
+            app.innerHTML = renderHomePage();
+        }
+
+        document.querySelectorAll('[data-route]').forEach((el) => {
+          el.onclick = (e) => {
+            e.preventDefault();
+            navigateTo(el.getAttribute('data-route'));
+          };
+        });
+
+        document.querySelectorAll('[data-open-spec]').forEach((btn) => {
+          btn.addEventListener('click', () => openSpecDrawer(btn.getAttribute('data-open-spec')));
+        });
+
+        document.querySelectorAll('[data-quote-unit]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = hardwareCatalog.find((h) => h.id === btn.getAttribute('data-quote-unit'));
+            if (item) {
+              state.quote.service = item.serviceKey;
+              state.quote.notes = `Requesting a quote for: ${item.name}`;
+              navigateTo('/contact');
+              showToast(`Pre-selected ${item.name}`);
+            }
+          });
+        });
+
+        if (route === '/hardware') {
+          document.querySelectorAll('[data-hw-filter]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.hardwareCategory = btn.getAttribute('data-hw-filter');
+              renderApp();
+            });
+          });
+        }
+
+        if (route === '/projects') {
+          document.querySelectorAll('[data-proj-filter]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.projectSector = btn.getAttribute('data-proj-filter');
+              renderApp();
+            });
+          });
+          document.querySelectorAll('[data-open-project]').forEach((btn) => {
+            btn.addEventListener('click', () => openProjectModal(btn.getAttribute('data-open-project')));
+          });
+        }
+
+        if (route === '/contact') {
+          const syncState = () => {
+            state.quote.name = document.getElementById('q-name').value.trim();
+            state.quote.phone = document.getElementById('q-phone').value.trim();
+            state.quote.location = document.getElementById('q-location').value.trim();
+            state.quote.service = document.getElementById('q-service').value;
+            state.quote.notes = document.getElementById('q-notes').value.trim();
+          };
+          const buildMessage = () => {
+            syncState();
+            return [
+              `Hello BetaTrack Technologies, I would like a quote / site check:`,
+              state.quote.name ? `Name: ${state.quote.name}` : null,
+              state.quote.phone ? `Phone: ${state.quote.phone}` : null,
+              state.quote.location ? `Location: ${state.quote.location}` : null,
+              `Service: ${state.quote.service}`,
+              state.quote.notes ? `Details: ${state.quote.notes}` : null,
+            ]
+              .filter(Boolean)
+              .join('\n');
+          };
+
+          document.getElementById('send-wa-btn').addEventListener('click', () => {
+            const url = `https://wa.me/256769904899?text=${encodeURIComponent(buildMessage())}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+            showToast('Opening WhatsApp...');
+          });
+          document.getElementById('send-email-btn').addEventListener('click', () => {
+            const subject = encodeURIComponent(`Quote Request: ${state.quote.service}`);
+            const body = encodeURIComponent(buildMessage());
+            window.location.href = `mailto:admin@betatrack.tech?subject=${subject}&body=${body}`;
+            showToast('Opening email client...');
+          });
+        }
+      }
+
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      document.getElementById('drawer-close').addEventListener('click', closeSpecDrawer);
+      document.getElementById('drawer-backdrop').addEventListener('click', closeSpecDrawer);
+      document.getElementById('proj-modal-close').addEventListener('click', closeProjectModal);
+      document.getElementById('proj-modal-backdrop').addEventListener('click', closeProjectModal);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSpecDrawer();
+          closeProjectModal();
+        }
+      });
+
+      window.addEventListener('hashchange', renderApp);
+      renderApp();
+    })();
+  </script>
+</body>
+</html>
